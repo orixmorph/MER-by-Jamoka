@@ -59,7 +59,7 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
             : 'bg-transparent border-b border-transparent pointer-events-none'
         }`}
       >
-        <div className="mx-auto grid h-[84px] md:h-[104px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto grid h-[96px] md:h-[124px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8 lg:px-12">
           {/* Left balanced spacer */}
           <div aria-hidden="true" />
 
@@ -77,7 +77,7 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
           >
             <BrandLogo
               priority
-              className="h-16 sm:h-[76px] md:h-[86px] w-auto object-contain"
+              className="h-20 sm:h-[96px] md:h-[108px] w-auto object-contain"
             />
           </Link>
 

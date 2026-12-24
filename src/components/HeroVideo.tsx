@@ -92,22 +92,22 @@ export function HeroVideo({ onExploreClick }: HeroVideoProps) {
           />
         )}
 
-        {/* Overall subtle contrast veil */}
+        {/* 35% black faded gradient across the hero video */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[#141211]/25"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/35 to-black/35"
         />
 
         {/* Top black gradient fading softly downward behind the centered header */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-44 sm:h-56 bg-gradient-to-b from-black/85 via-black/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-36 sm:h-44 bg-gradient-to-b from-black/55 via-black/20 to-transparent"
         />
 
         {/* Bottom gradient seamlessly blending the hero into the Our Process section (#141211) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#141211] via-[#141211]/70 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 sm:h-52 bg-gradient-to-t from-[#141211] via-[#141211]/55 to-transparent"
         />
       </div>
 

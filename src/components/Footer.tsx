@@ -22,7 +22,7 @@ export function Footer() {
             aria-label="MER by Jamoka — Home"
             className="inline-flex items-center shrink-0 transition-opacity hover:opacity-85"
           >
-            <BrandLogo className="h-20 sm:h-24 w-auto object-contain" />
+            <BrandLogo className="h-28 sm:h-[134px] w-auto object-contain" />
           </Link>
 
           {/* Selected Services Only */}
