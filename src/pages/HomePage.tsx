@@ -28,7 +28,7 @@ export function HomePage() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-24 sm:py-32 lg:py-40">
           <div className="max-w-2xl">
             <FadeReveal>
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+              <p className="text-sm sm:text-base md:text-lg font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                 Our Process
               </p>
             </FadeReveal>

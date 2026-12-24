@@ -1,7 +1,9 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { STUDIO_IMAGES } from '../config/media';
 import { FadeReveal, ParallaxFrame } from './Reveal';
+import { useMobileScrollTint } from '../hooks/useMobileScrollTint';
 
 interface FinalCtaBannerProps {
   headline?: string;
@@ -16,8 +18,15 @@ export function FinalCtaBanner({
   ctaLabel = 'Start Your Project',
   image = STUDIO_IMAGES.twilightPavilion,
 }: FinalCtaBannerProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const mobileTinted = useMobileScrollTint(sectionRef, true, 2000);
+
   return (
-    <section className="mer-photo-frame relative overflow-hidden bg-[#1D1B1A] text-white">
+    <section
+      ref={sectionRef}
+      data-mobile-tinted={mobileTinted ? 'true' : 'false'}
+      className="mer-photo-frame relative overflow-hidden bg-[#1D1B1A] text-white"
+    >
       <div className="absolute inset-0">
         <ParallaxFrame className="h-full w-full" offset={24}>
           <img

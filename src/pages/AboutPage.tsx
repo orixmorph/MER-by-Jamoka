@@ -36,7 +36,7 @@ export function AboutPage() {
       <section className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-32 sm:pt-40 lg:pt-48 pb-16 sm:pb-24">
         <div className="max-w-4xl">
           <FadeReveal>
-            <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+            <p className="text-sm sm:text-base md:text-lg font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
               About MER by Jamoka
             </p>
           </FadeReveal>
@@ -72,7 +72,7 @@ export function AboutPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
               <FadeReveal>
-                <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+                <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                   01. Our Story
                 </p>
                 <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-light leading-[1.12] text-[#F7F5F2]">
@@ -107,7 +107,7 @@ export function AboutPage() {
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 space-y-6">
               <FadeReveal>
-                <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+                <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                   02. Our Philosophy
                 </p>
               </FadeReveal>
@@ -155,7 +155,7 @@ export function AboutPage() {
 
           <div className="lg:col-span-5 lg:col-start-8 flex flex-col justify-center space-y-6">
             <FadeReveal>
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+              <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                 03. Our Approach
               </p>
               <h2 className="mt-4 font-serif text-[clamp(2.1rem,3.6vw,3.2rem)] font-light leading-[1.12] text-[#F7F5F2]">
@@ -188,7 +188,7 @@ export function AboutPage() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between pb-12 border-b border-white/10">
             <div>
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+              <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                 04. Our Expertise
               </p>
               <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-light text-[#F7F5F2]">
@@ -231,7 +231,7 @@ export function AboutPage() {
       <section className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-24 sm:py-32 lg:py-40">
         <div className="max-w-2xl">
           <FadeReveal>
-            <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+            <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
               05. Our Commitment to Quality
             </p>
             <h2 className="mt-4 font-serif text-[clamp(2.2rem,3.8vw,3.4rem)] font-light leading-[1.1] text-[#F7F5F2]">

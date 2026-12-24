@@ -13,7 +13,7 @@ export function ServicesPage() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <FadeReveal>
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+              <p className="text-sm sm:text-base md:text-lg font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                 Integrated Services
               </p>
             </FadeReveal>

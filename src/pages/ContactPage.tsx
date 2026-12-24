@@ -157,25 +157,27 @@ export function ContactPage() {
   )}`;
 
   const inputBase =
-    'w-full border-b border-white/20 bg-transparent py-3 text-base text-[#F7F5F2] placeholder:text-[#9E968E]/65 transition-colors focus:border-[#D07E8F] focus:outline-none';
+    'w-full border-b border-white/20 bg-transparent py-2 text-sm sm:text-base text-[#F7F5F2] placeholder:text-[#9E968E]/65 transition-colors focus:border-[#D07E8F] focus:outline-none';
 
   return (
     <div className="bg-[#141211] text-[#F7F5F2]">
-      {/* Page Header */}
-      <section className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-32 sm:pt-40 lg:pt-48 pb-14 sm:pb-20 border-b border-white/10">
-        <div className="max-w-3xl">
-          <FadeReveal>
-            <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
-              Private Enquiry
-            </p>
-          </FadeReveal>
-          <LineReveal delay={0.08} className="mt-4">
-            <h1 className="font-serif text-[clamp(2.6rem,5.2vw,4.75rem)] font-light leading-[1.06] text-[#F7F5F2]">
-              Let&apos;s bring your vision to life.
-            </h1>
-          </LineReveal>
-          <FadeReveal delay={0.16}>
-            <p className="mt-6 max-w-xl text-base sm:text-lg font-light leading-[1.8] text-[#B8B1A9]">
+      {/* Compact Aligned Page Header so full form sits immediately in view */}
+      <section className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32 lg:pt-32 pb-7 sm:pb-9 border-b border-white/10">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-7">
+            <FadeReveal>
+              <p className="text-sm sm:text-base md:text-lg font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
+                Private Enquiry
+              </p>
+            </FadeReveal>
+            <LineReveal delay={0.06} className="mt-2">
+              <h1 className="font-serif text-[clamp(2.1rem,3.8vw,3.35rem)] font-light leading-[1.06] text-[#F7F5F2]">
+                Let&apos;s bring your vision to life.
+              </h1>
+            </LineReveal>
+          </div>
+          <FadeReveal delay={0.12} className="lg:col-span-5 lg:pb-1">
+            <p className="text-sm sm:text-[15px] font-light leading-[1.65] text-[#B8B1A9]">
               Whether you have acquired a plot, are planning a private turnkey villa, or wish
               to discuss bespoke interiors and furniture, our studio welcomes a private
               conversation.
@@ -185,12 +187,12 @@ export function ContactPage() {
       </section>
 
       {/* Main Split: Form & Direct Studio Contact */}
-      <section className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-32">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-16">
+      <section className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-8 sm:py-10 lg:py-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Enquiry Form */}
           <div className="lg:col-span-7">
-            <form onSubmit={handleSubmit} noValidate className="space-y-8">
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
                 <div>
                   <label
                     htmlFor="fullName"
@@ -238,7 +240,7 @@ export function ContactPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
                 <div>
                   <label
                     htmlFor="phone"
@@ -258,7 +260,7 @@ export function ContactPage() {
                     className={inputBase}
                   />
                   {errors.phone && (
-                    <p className="mt-2 text-xs text-[#D07E8F]">{errors.phone}</p>
+                    <p className="mt-1.5 text-xs text-[#D07E8F]">{errors.phone}</p>
                   )}
                 </div>
 
@@ -281,12 +283,12 @@ export function ContactPage() {
                     className={inputBase}
                   />
                   {errors.country && (
-                    <p className="mt-2 text-xs text-[#D07E8F]">{errors.country}</p>
+                    <p className="mt-1.5 text-xs text-[#D07E8F]">{errors.country}</p>
                   )}
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
                 <div>
                   <label
                     htmlFor="projectLocation"
@@ -345,7 +347,7 @@ export function ContactPage() {
                 <textarea
                   id="details"
                   name="details"
-                  rows={4}
+                  rows={3}
                   value={form.details}
                   onChange={(e) => handleChange('details', e.target.value)}
                   placeholder="Share plot size, target timeline, architectural preferences, or residence reference..."
@@ -436,9 +438,9 @@ export function ContactPage() {
           </div>
 
           {/* Direct Contact Channels & Editorial Plate */}
-          <div className="lg:col-span-4 lg:col-start-9 space-y-10">
-            <div className="space-y-6 border-t border-white/10 pt-8 lg:border-t-0 lg:pt-0">
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+          <div className="lg:col-span-4 lg:col-start-9 space-y-7">
+            <div className="space-y-4 border-t border-white/10 pt-6 lg:border-t-0 lg:pt-0">
+              <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                 Direct Channels
               </p>
 

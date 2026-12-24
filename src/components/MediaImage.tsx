@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { BrandLogo } from './BrandLogo';
+import { useMobileScrollTint } from '../hooks/useMobileScrollTint';
 
 interface MediaImageProps {
   src: string;
@@ -25,14 +26,18 @@ export function MediaImage({
   aspectClassName = '',
   burgundyTint = true,
 }: MediaImageProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const prefersReduced = useReducedMotion();
+  const mobileTinted = useMobileScrollTint(frameRef, burgundyTint, 2000);
 
   const shouldReveal = reveal && !prefersReduced;
 
   return (
     <motion.div
+      ref={frameRef}
+      data-mobile-tinted={mobileTinted ? 'true' : 'false'}
       initial={shouldReveal ? { clipPath: 'inset(6% 0% 0% 0%)', opacity: 0.7 } : false}
       whileInView={shouldReveal ? { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 } : undefined}
       viewport={{ once: true, amount: 0.15 }}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Maximize2 } from 'lucide-react';
 import { getProjectBySlug, PROJECTS } from '../data/projects';
@@ -6,11 +6,14 @@ import { MediaImage } from '../components/MediaImage';
 import { FadeReveal, LineReveal } from '../components/Reveal';
 import { LightboxModal } from '../components/LightboxModal';
 import { FinalCtaBanner } from '../components/FinalCtaBanner';
+import { useMobileScrollTint } from '../hooks/useMobileScrollTint';
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const project = slug ? getProjectBySlug(slug) : undefined;
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const mobileTinted = useMobileScrollTint(heroRef, true, 2000);
 
   if (!project) {
     return <Navigate to="/projects" replace />;
@@ -30,7 +33,11 @@ export function ProjectDetailPage() {
       />
 
       {/* Project Hero */}
-      <section className="mer-photo-frame relative flex min-h-[82svh] items-end overflow-hidden bg-[#141211] text-white">
+      <section
+        ref={heroRef}
+        data-mobile-tinted={mobileTinted ? 'true' : 'false'}
+        className="mer-photo-frame relative flex min-h-[82svh] items-end overflow-hidden bg-[#141211] text-white"
+      >
         <div className="absolute inset-0">
           <img
             src={project.heroImage}
@@ -81,7 +88,7 @@ export function ProjectDetailPage() {
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6 space-y-6">
             <FadeReveal>
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+              <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                 Project Overview
               </p>
               <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-light leading-[1.12] text-[#F7F5F2]">
@@ -105,7 +112,7 @@ export function ProjectDetailPage() {
           {/* Specifications Table */}
           <div className="lg:col-span-5 lg:col-start-8">
             <FadeReveal>
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F] mb-6">
+              <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F] mb-6">
                 Specifications
               </p>
               <dl className="divide-y divide-white/10 border-t border-b border-white/10">
@@ -134,7 +141,7 @@ export function ProjectDetailPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 space-y-10">
               <FadeReveal className="space-y-4">
-                <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+                <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                   01. Architectural Concept
                 </p>
                 <p className="text-base sm:text-[17px] leading-[1.85] text-[#E8E4DD]">
@@ -143,7 +150,7 @@ export function ProjectDetailPage() {
               </FadeReveal>
 
               <FadeReveal delay={0.1} className="space-y-4 border-t border-white/10 pt-10">
-                <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+                <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                   02. Exterior Design
                 </p>
                 <p className="text-base leading-[1.85] text-[#B8B1A9]">
@@ -168,7 +175,7 @@ export function ProjectDetailPage() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <FadeReveal className="lg:col-span-6 space-y-4">
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+              <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                 03. Interior Design
               </p>
               <p className="text-base sm:text-[17px] leading-[1.85] text-[#E8E4DD]">
@@ -177,7 +184,7 @@ export function ProjectDetailPage() {
             </FadeReveal>
 
             <FadeReveal delay={0.1} className="lg:col-span-6 space-y-4">
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+              <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                 04. Furniture &amp; Finishes
               </p>
               <p className="text-base sm:text-[17px] leading-[1.85] text-[#B8B1A9]">
@@ -188,7 +195,7 @@ export function ProjectDetailPage() {
 
           {/* Material Palette Swatches */}
           <div className="mt-16 border-t border-white/15 pt-12">
-            <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F] mb-8">
+            <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F] mb-8">
               Material Palette
             </p>
             <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
@@ -216,7 +223,7 @@ export function ProjectDetailPage() {
       <section className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 lg:py-36">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-12">
           <div>
-            <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+            <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
               Gallery
             </p>
             <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-light text-[#F7F5F2]">

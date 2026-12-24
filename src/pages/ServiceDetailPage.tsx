@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { getServiceBySlug, SERVICES } from '../data/services';
@@ -5,10 +6,13 @@ import { PROJECTS } from '../data/projects';
 import { MediaImage } from '../components/MediaImage';
 import { FadeReveal, LineReveal, ParallaxFrame } from '../components/Reveal';
 import { FinalCtaBanner } from '../components/FinalCtaBanner';
+import { useMobileScrollTint } from '../hooks/useMobileScrollTint';
 
 export function ServiceDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const service = slug ? getServiceBySlug(slug) : undefined;
+  const heroRef = useRef<HTMLElement>(null);
+  const mobileTinted = useMobileScrollTint(heroRef, true, 2000);
 
   if (!service) {
     return <Navigate to="/services" replace />;
@@ -24,7 +28,11 @@ export function ServiceDetailPage() {
   return (
     <div className="bg-[#141211] text-[#F7F5F2]">
       {/* 1. Cinematic Service Hero */}
-      <section className="mer-photo-frame relative flex min-h-[70svh] items-end overflow-hidden bg-[#141211] text-white">
+      <section
+        ref={heroRef}
+        data-mobile-tinted={mobileTinted ? 'true' : 'false'}
+        className="mer-photo-frame relative flex min-h-[70svh] items-end overflow-hidden bg-[#141211] text-white"
+      >
         <div className="absolute inset-0">
           <img
             src={service.heroImage}
@@ -55,7 +63,7 @@ export function ServiceDetailPage() {
             <span>All Services</span>
           </Link>
 
-          <p className="mt-8 text-xs tabular-nums tracking-[0.2em] uppercase text-[#D07E8F]">
+          <p className="mt-8 text-sm sm:text-base tabular-nums tracking-[0.18em] uppercase text-[#D07E8F]">
             Discipline {service.number} / 07
           </p>
           <LineReveal className="mt-3 max-w-4xl">
@@ -75,7 +83,7 @@ export function ServiceDetailPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
             <div className="lg:col-span-5 space-y-6">
               <FadeReveal>
-                <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+                <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                   Overview
                 </p>
                 <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-light leading-[1.12] text-[#F7F5F2]">
@@ -108,7 +116,7 @@ export function ServiceDetailPage() {
           <div className="space-y-16">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+                <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                   Overview
                 </p>
                 <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-light leading-[1.12] text-[#F7F5F2]">
@@ -150,7 +158,7 @@ export function ServiceDetailPage() {
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+              <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                 Overview
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-light leading-[1.12] text-[#F7F5F2]">
@@ -169,7 +177,7 @@ export function ServiceDetailPage() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+              <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                 Scope of Work
               </p>
               <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-light leading-[1.12] text-[#F7F5F2]">
@@ -200,7 +208,7 @@ export function ServiceDetailPage() {
       {/* 4. Our Process for this Discipline */}
       <section className="border-t border-[#742A3A]/30 bg-[#1B1617]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
-          <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+          <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
             Our Process
           </p>
           <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-light text-[#F7F5F2]">
@@ -230,7 +238,7 @@ export function ServiceDetailPage() {
         <section className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
           <div className="flex items-end justify-between pb-12">
             <div>
-              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#D07E8F]">
+              <p className="text-sm sm:text-base font-medium tracking-[0.18em] uppercase text-[#D07E8F]">
                 Related Residences
               </p>
               <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-light text-[#F7F5F2]">

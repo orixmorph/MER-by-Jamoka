@@ -59,11 +59,18 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
             : 'bg-transparent border-b border-transparent pointer-events-none'
         }`}
       >
-        <div className="mx-auto grid h-[96px] md:h-[124px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8 lg:px-12">
-          {/* Left balanced spacer */}
-          <div aria-hidden="true" />
+        <div className="mx-auto grid h-[96px] md:h-[124px] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 px-4 sm:px-8 lg:px-12">
+          {/* Left: Enquire on mobile (balances centered logo); empty spacer on desktop */}
+          <div className="justify-self-start flex items-center pointer-events-auto">
+            <Link
+              to="/contact"
+              className="inline-flex md:hidden items-center justify-center bg-[#742A3A] px-3 py-2 text-[11px] font-medium tracking-[0.12em] uppercase text-white transition-colors duration-200 hover:bg-[#8B3447] whitespace-nowrap shrink-0"
+            >
+              Enquire
+            </Link>
+          </div>
 
-          {/* Center: Official MER BY JAMOKA Logo — fades out smoothly on scroll */}
+          {/* Center: Official MER BY JAMOKA Logo — dead-center on mobile & desktop, fades out smoothly on scroll */}
           <Link
             to="/"
             aria-label="MER by Jamoka — Home"
@@ -81,11 +88,11 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
             />
           </Link>
 
-          {/* Right: Enquire CTA + 3-line menu trigger always stays visible */}
+          {/* Right: Desktop Enquire + 3-line menu trigger on the very right */}
           <div className="justify-self-end flex items-center gap-2.5 sm:gap-5 shrink-0 pointer-events-auto">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center bg-[#742A3A] px-3.5 py-2 sm:px-5 sm:py-2.5 text-[11px] sm:text-xs font-medium tracking-[0.12em] sm:tracking-[0.14em] uppercase text-white transition-colors duration-200 hover:bg-[#8B3447] whitespace-nowrap shrink-0"
+              className="hidden md:inline-flex items-center justify-center bg-[#742A3A] px-5 py-2.5 text-xs font-medium tracking-[0.14em] uppercase text-white transition-colors duration-200 hover:bg-[#8B3447] whitespace-nowrap shrink-0"
             >
               Enquire
             </Link>
