@@ -1,0 +1,6 @@
+{
+  "name": "MER by Jamoka",
+  "description": "Luxury villa development, architecture, interior design and bespoke furniture studio — creating extraordinary homes from concept to turnkey handover.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
